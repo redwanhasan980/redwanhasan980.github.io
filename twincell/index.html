@@ -71,6 +71,15 @@ h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.05; margin: 0 0 14px; let
 .shot { position: relative; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-up), 0 0 0 1px var(--ring); background: var(--chip); aspect-ratio: 960 / 502; }
 .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.3,1); }
 .shot:hover img { transform: scale(1.03); }
+a.shot { display: block; cursor: pointer; transition: box-shadow .2s ease, transform .2s cubic-bezier(.2,.7,.3,1); }
+a.shot:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -20px var(--s1glow), 0 0 0 2px var(--s1); }
+a.shot:active { transform: scale(.99); }
+a.shot:focus-visible { outline: 3px solid var(--s1); outline-offset: 3px; }
+.shot .open { position: absolute; right: 12px; bottom: 12px; font-size: 13px; font-weight: 700; color: #fff; padding: 6px 13px; border-radius: 999px;
+  background: linear-gradient(180deg, var(--s1), var(--s1d)); box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); opacity: 0; transform: translateY(6px);
+  transition: opacity .2s ease, transform .2s ease; }
+a.shot:hover .open, a.shot:focus-visible .open { opacity: 1; transform: none; }
+@media (hover: none) { .shot .open { opacity: 1; transform: none; } }
 .shot span { position: absolute; left: 12px; bottom: 12px; font-size: 12.5px; font-weight: 650; color: #fff; background: rgba(12,14,16,.7);
   padding: 4px 11px; border-radius: 999px; backdrop-filter: blur(4px); }
 
@@ -115,10 +124,12 @@ footer a:hover { text-decoration: underline; }
       <a class="go" href="https://twincell.169-58-98-206.sslip.io/"><span class="ico"><svg viewBox="0 0 16 16" aria-hidden="true">
         <path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></span>Open the live demo</a>
     </div>
-    <figure class="shot rise" style="animation-delay:.08s;margin:44px 0 0">
+    <a class="shot rise" href="https://twincell.169-58-98-206.sslip.io/" style="animation-delay:.08s;margin:44px 0 0"
+       aria-label="Open the live demo">
       <img src="twin3d.webp" width="960" height="502" alt="The 3D digital twin of the Twincell sorting machine, running">
       <span>The 3D twin, moved by live telemetry</span>
-    </figure>
+      <b class="open">Open the live demo</b>
+    </a>
   </section>
 
   <div class="note rise" style="animation-delay:.3s">
